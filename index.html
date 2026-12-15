@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaysia Startup Landscape & Breakdown | MYStartup Ecosystem 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for crisp interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            myNavy: '#070B19',
+            mySlate: '#0F172A',
+            myGold: '#FACC15',
+            myBlue: '#38BDF8',
+            myCrimson: '#F43F5E',
+            myEmerald: '#10B981',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060913;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(244, 63, 94, 0.07) 0%, transparent 45%);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-interactive:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 34px -10px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Malaysian Flag Accent Strip */
+    .jalur-strip {
+      background: linear-gradient(90deg, #DC2626 0%, #FACC15 35%, #2563EB 70%, #10B981 100%);
+    }
+
+    /* Progress Bar Animation */
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Select Styling */
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1rem;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Malaysian Accent Bar -->
+  <div class="h-1.5 w-full jalur-strip sticky top-0 z-50"></div>
+
+  <!-- Navigation / Top Utility Bar -->
+  <header class="border-b border-white/10 bg-slate-950/75 backdrop-blur-xl sticky top-1.5 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-rose-500 to-sky-500 p-[1px] shadow-lg shadow-sky-500/10">
+          <div class="w-full h-full bg-slate-950 rounded-xl flex items-center justify-center">
+            <i data-lucide="rocket" class="w-5 h-5 text-amber-400"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">MYStartup<span class="text-sky-400">Pulse</span></span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              LIVE ECOSYSTEM DATA
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Updated as of 15/12/2026 • MYStartup Portal</p>
+        </div>
+      </div>
+
+      <!-- Quick Section Jump & Ecosystem Badge -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden md:flex items-center bg-slate-900/90 border border-white/10 rounded-xl p-1 text-xs font-medium">
+          <a href="#overview" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">Overview</a>
+          <a href="#distribution" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">Industries & States</a>
+          <a href="#regional-explorer" class="px-3 py-1.5 rounded-lg text-emerald-300 hover:bg-emerald-400/10 transition flex items-center gap-1">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Regional Verticals
+          </a>
+          <a href="#technologies" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition">39 Tech Sectors</a>
+          <a href="#comparator" class="px-3 py-1.5 rounded-lg text-amber-300 hover:bg-amber-400/10 transition flex items-center gap-1">
+            <i data-lucide="git-compare" class="w-3.5 h-3.5"></i> Compare
+          </a>
+        </nav>
+        <button onclick="openInspector('ecosystem')" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>SUPER 2021–2030</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+    <!-- HERO SECTION -->
+    <section id="overview" class="space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            Interactive national intelligence dashboard tracking <strong class="text-slate-200">5,104 active Malaysian startups</strong> across 16 federal territories & states, 6 core industry clusters, and 39 specialized technology verticals. Filter verticals by Malaysian innovation corridor or click any card to inspect deep insights.
+          </p>
+          <!-- 2026 Ecosystem Momentum Callout Strip -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-400/25 text-sky-300 font-medium">
+              2026 Top 100 Startups: <strong>RM8.5B</strong> Combined Revenue
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/25 text-amber-300 font-medium">
+              Klang Valley Super-Cluster: <strong>79.94%</strong> (4,080 Startups)
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Quick Action Pill -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="toggleKlangValleyHighlight()" id="heroKvBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="map-pin" class="w-4 h-4 text-rose-400"></i>
+            <span>Klang Valley Share: <strong class="text-amber-300">79.9%</strong></span>
+          </button>
+          <a href="#comparator" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/20 flex items-center gap-2 transition">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Launch Comparator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 HERO KPI CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- KPI 1: Total Startups Onboarded -->
+        <div onclick="openInspector('onboarded')" class="glass-card glass-interactive rounded-2xl p-6 relative overflow-hidden cursor-pointer group">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-rose-500/10 blur-2xl group-hover:bg-rose-500/20 transition"></div>
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                Total Startups Onboarded
+                <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 group-hover:text-rose-400 transition"></i>
+              </p>
+              <div class="flex items-baseline gap-2 pt-1">
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-white counter" data-target="5520">0</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 group-hover:scale-110 transition">
+              <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Cumulative MYStartup Registry</span>
+            <span class="text-rose-300 font-medium flex items-center gap-1">
+              92.46% Active Retention <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Total Active Malaysian Startups -->
+        <div onclick="openInspector('active')" class="glass-card glass-interactive rounded-2xl p-6 relative overflow-hidden cursor-pointer group border-amber-400/20">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-400/15 blur-2xl group-hover:bg-amber-400/25 transition"></div>
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-amber-300/90 flex items-center gap-1.5">
+                Total Active Malaysian Startups
+                <i data-lucide="info" class="w-3.5 h-3.5 text-amber-400/70 group-hover:text-amber-300 transition"></i>
+              </p>
+              <div class="flex items-baseline gap-2 pt-1">
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-amber-300 counter" data-target="5104">0</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 group-hover:scale-110 transition">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Verified Active Operations</span>
+            <span class="text-amber-300 font-medium flex items-center gap-1">
+              39 Tech Verticals <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI 3: YoY Growth Rate -->
+        <div onclick="openInspector('growth')" class="glass-card glass-interactive rounded-2xl p-6 relative overflow-hidden cursor-pointer group">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-500/10 blur-2xl group-hover:bg-emerald-500/20 transition"></div>
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                YoY Growth Rate of Startups
+                <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 transition"></i>
+              </p>
+              <div class="flex items-baseline gap-1 pt-1">
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-emerald-400">+</span>
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-emerald-400 counter-float" data-target="4.03">0.00</span>
+                <span class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400">%</span>
+              </div>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Net Annual Ecosystem Expansion</span>
+            <span class="text-emerald-300 font-medium flex items-center gap-1">
+              ~198 Net Additions/Yr <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO GRID: DISTRIBUTION BY INDUSTRY & TOP STARTUP HUBS BY STATE -->
+    <section id="distribution" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN (5 cols): DISTRIBUTION BY INDUSTRY -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Macro Cluster View</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Distribution by Industry</h2>
+            </div>
+            <!-- Chart Type Switcher -->
+            <div class="inline-flex bg-slate-950/90 p-1 rounded-xl border border-white/10">
+              <button onclick="switchIndustryChart('bar')" id="btnIndBar" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
+                Bar
+              </button>
+              <button onclick="switchIndustryChart('doughnut')" id="btnIndDonut" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                Donut
+              </button>
+              <button onclick="switchIndustryChart('cards')" id="btnIndCards" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                Clusters
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart Container -->
+          <div id="industryChartWrapper" class="relative h-64 sm:h-72 w-full mb-6">
+            <canvas id="industryChart"></canvas>
+          </div>
+
+          <!-- Interactive Industry Legend / Breakdown List -->
+          <div id="industryList" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+          <span>Top 3 clusters represent <strong class="text-white">70.6%</strong> (~3,603 startups)</span>
+          <span class="text-sky-400">Click cluster to filter verticals</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (7 cols): TOP STARTUP HUBS BY STATE -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Geographic Footprint</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Top Startup Hubs by State</h2>
+            </div>
+
+            <!-- Klang Valley Toggle Switch -->
+            <button onclick="toggleKlangValleyHighlight()" id="kvToggleBtn" class="px-3.5 py-2 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 text-amber-300 text-xs font-semibold flex items-center gap-2 transition cursor-pointer self-start sm:self-auto">
+              <span id="kvIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>Highlight Klang Valley (79.9%)</span>
+            </button>
+          </div>
+
+          <!-- Klang Valley vs Rest of Malaysia Interactive Summary Banner -->
+          <div id="kvBanner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-sky-500/15 border border-amber-400/25 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-400/20 flex items-center justify-center text-amber-300 shrink-0">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-white">Klang Valley Super-Cluster Concentration</h3>
+                  <p class="text-[11px] text-slate-300">Selangor (2,234) + Kuala Lumpur (1,838) + Putrajaya (8) = <strong class="text-amber-300">4,080 startups</strong></p>
+                </div>
+              </div>
+              <div class="text-left sm:text-right">
+                <span class="font-display text-xl font-extrabold text-amber-300">79.9%</span>
+                <span class="block text-[10px] uppercase tracking-wider text-slate-400">vs 20.1% Rest of MY</span>
+              </div>
+            </div>
+            <!-- Visual Stacked Split Bar -->
+            <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden flex p-0.5 border border-white/10">
+              <div style="width: 43.77%" class="bg-amber-400 h-full rounded-l-full" title="Selangor: 43.8%"></div>
+              <div style="width: 36.01%" class="bg-rose-500 h-full" title="Kuala Lumpur: 36.0%"></div>
+              <div style="width: 0.16%" class="bg-purple-400 h-full" title="Putrajaya: 0.16%"></div>
+              <div style="width: 20.06%" class="bg-sky-500/60 h-full rounded-r-full" title="Rest of Malaysia (13 States): 20.1%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-[11px] text-slate-300">
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Selangor 43.8%</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>KL 36.0%</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400"></span>Putrajaya 0.16%</span>
+              </div>
+              <span class="flex items-center gap-1 text-sky-300"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Other 13 States: 1,024 (20.1%)</span>
+            </div>
+          </div>
+
+          <!-- Region Filter Tabs for States -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap gap-1.5" id="stateFilterPills">
+              <button onclick="filterStates('all')" data-state-filter="all" class="state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-950 transition cursor-pointer">All 16 States</button>
+              <button onclick="filterStates('top8')" data-state-filter="top8" class="state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition cursor-pointer">Top 8 + Others</button>
+              <button onclick="filterStates('kv')" data-state-filter="kv" class="state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition cursor-pointer">Klang Valley (79.94%)</button>
+              <button onclick="filterStates('emerging')" data-state-filter="emerging" class="state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition cursor-pointer">Outside KV (20.06%)</button>
+            </div>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Click state for details</span>
+          </div>
+
+          <!-- Interactive State Bars Grid -->
+          <div id="statesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[440px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Outside Klang Valley leaders: <strong class="text-slate-200">Penang (299)</strong>, <strong class="text-slate-200">Johor (189)</strong>, <strong class="text-slate-200">Sarawak (178)</strong></span>
+          <span>Total: <strong class="text-white">5,104</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: INTERACTIVE REGIONAL SPECIALIZATION EXPLORER -->
+    <section id="regional-explorer" class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-400/25 relative overflow-hidden space-y-6">
+      <div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Regional Vertical Intelligence (Dataset 3)</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Regional Specialization Explorer
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-3xl">
+            Select a Malaysian innovation corridor below to inspect its flagship startup ecosystems and automatically filter the <strong class="text-slate-200">Primary Technology Verticals</strong> directory to its core vertical strengths.
+          </p>
+        </div>
+
+        <button onclick="selectRegionCorridor('all')" id="resetRegionBtn" class="hidden px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-400/30 text-emerald-300 text-xs font-semibold items-center gap-1.5 transition cursor-pointer self-start lg:self-auto">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset to All Malaysia (5,104)</span>
+        </button>
+      </div>
+
+      <!-- 6 Interactive Corridor Selector Cards -->
+      <div id="regionCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Regional Spotlight Panel -->
+      <div id="regionSpotlightPanel" class="p-5 sm:p-6 rounded-2xl bg-slate-950/85 border border-emerald-400/25 transition-all">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- PRIMARY TECHNOLOGY BREAKDOWN (PIE CHART + 39 TECH SECTORS) -->
+    <section id="technologies" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
+            <i data-lucide="pie-chart" class="w-4 h-4"></i>
+            <span>Granular Vertical Intelligence (Dataset 2)</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Primary Technology Breakdown <span class="text-slate-400 font-normal text-lg sm:text-xl">(39 Sectors • 5,104 Startups)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Explore the proportional pie distribution of Malaysia's 39 technology verticals. Hover or click any pie slice or sector card to inspect details.
+          </p>
+        </div>
+
+        <!-- Pie Chart Slice Grouping Controls -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-white/10 self-start lg:self-auto">
+          <button onclick="setTechPieMode('top15')" id="btnPieTop15" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition cursor-pointer">
+            Top 15 + Others (24)
+          </button>
+          <button onclick="setTechPieMode('top10')" id="btnPieTop10" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            Top 10 + Others
+          </button>
+          <button onclick="setTechPieMode('all39')" id="btnPieAll39" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            All 39 Sectors Pie
+          </button>
+        </div>
+      </div>
+
+      <!-- Pie Chart + Synchronized Interactive Breakdown Split View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
+        <!-- Left 5 Cols: Interactive Pie Chart Card -->
+        <div class="lg:col-span-5 bg-slate-950/70 border border-white/10 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 id="techPieTitle" class="font-display text-base font-bold text-white">Top 15 Verticals vs. Remaining 24</h3>
+              <p id="techPieSubtitle" class="text-[11px] text-slate-400">Top 15 account for 75.31% (3,844 startups)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+              PIE VIEW
+            </span>
+          </div>
+
+          <div class="relative h-72 sm:h-80 w-full flex items-center justify-center">
+            <canvas id="techPieChart"></canvas>
+          </div>
+
+          <!-- Quick Highlight Callout -->
+          <div id="techPieCallout" class="p-3.5 rounded-xl bg-slate-900/90 border border-white/5 text-xs text-slate-300 flex items-center justify-between gap-3">
+            <span>Click the <strong class="text-amber-300">Remaining 24 Sectors (24.69% / 1,260 startups)</strong> slice or toggle <em>All 39 Sectors Pie</em> to inspect every vertical.</span>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Searchable & Filterable 39 Sectors Directory -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Active Regional / Industry Filter Sync Banner -->
+          <div id="activeVerticalFilterBanner" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-emerald-200">
+              <i data-lucide="filter" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span id="activeVerticalFilterText">Filtered by Regional Corridor</span>
+            </div>
+            <button onclick="clearAllVerticalFilters()" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-bold hover:bg-emerald-300 transition cursor-pointer">
+              Show All 39
+            </button>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input 
+                type="text" 
+                id="techSearchInput" 
+                oninput="renderTechSectors()"
+                placeholder="Search 39 sectors (e.g. AI, Fintech, Spacetech)..." 
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"
+              />
+            </div>
+
+            <select id="techSortSelect" onchange="renderTechSectors()" class="px-3.5 py-2.5 pr-9 rounded-xl bg-slate-950/90 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+              <option value="count-desc">Sort: Highest Startups</option>
+              <option value="count-asc">Sort: Lowest Startups</option>
+              <option value="alpha-asc">Sort: Alphabetical (A–Z)</option>
+            </select>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+            <div class="flex flex-wrap gap-1.5" id="techCategoryPills">
+              <button onclick="setTechCategory('all')" data-tech-cat="all" class="tech-cat-pill px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer">
+                All (39)
+              </button>
+              <button onclick="setTechCategory('top15')" data-tech-cat="top15" class="tech-cat-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer">
+                Top 15 (75.3%)
+              </button>
+              <button onclick="setTechCategory('fintech')" data-tech-cat="fintech" class="tech-cat-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer">
+                Fintech & Commerce
+              </button>
+              <button onclick="setTechCategory('deeptech')" data-tech-cat="deeptech" class="tech-cat-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer">
+                Deep Tech
+              </button>
+              <button onclick="setTechCategory('sustainability')" data-tech-cat="sustainability" class="tech-cat-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer">
+                Green & ESG
+              </button>
+            </div>
+
+            <div id="techResultSummary" class="text-[11px] text-slate-400">
+              Showing <strong class="text-white">39</strong> sectors (<strong class="text-sky-400">5,104</strong>)
+            </div>
+          </div>
+
+          <!-- 39 Tech Sectors Scrollable Cards Grid -->
+          <div id="techGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5 max-h-[385px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ECOSYSTEM SIMULATOR / COMPARE TOOL -->
+    <section id="comparator" class="glass-card rounded-3xl p-6 sm:p-8 border-amber-400/20 relative overflow-hidden">
+      <div class="absolute -right-24 -bottom-24 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
+            <i data-lucide="git-compare" class="w-4 h-4"></i>
+            <span>Interactive Ecosystem Simulator</span>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Head-to-Head Benchmark Tool</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Compare any two Malaysian states or any two technology verticals side-by-side against the 5,104 national total.</p>
+        </div>
+
+        <!-- Mode Toggle: States vs Tech Sectors -->
+        <div class="inline-flex bg-slate-950 p-1.5 rounded-xl border border-white/10 self-start">
+          <button onclick="setCompareMode('state')" id="compModeState" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer">
+            Compare States
+          </button>
+          <button onclick="setCompareMode('tech')" id="compModeTech" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">
+            Compare Tech Verticals
+          </button>
+        </div>
+      </div>
+
+      <!-- Comparison Selectors & Visual Face-off -->
+      <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+        <!-- Left Contender -->
+        <div class="lg:col-span-5 bg-slate-950/80 border border-sky-500/30 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="compFlagA" class="inline-flex items-center"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Entity A</span>
+            </div>
+            <span id="compBadgeA" class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-[11px] font-semibold">Rank #1</span>
+          </div>
+          <select id="compSelectA" onchange="updateComparison()" class="w-full px-3.5 py-2.5 pr-9 rounded-xl bg-slate-900 border border-white/10 text-sm font-semibold text-white focus:outline-none focus:border-sky-400 cursor-pointer">
+          </select>
+          <div class="pt-2 flex items-baseline justify-between">
+            <div>
+              <div id="compCountA" class="font-display text-3xl sm:text-4xl font-extrabold text-white">2,234</div>
+              <div class="text-xs text-slate-400">Active Startups</div>
+            </div>
+            <div class="text-right">
+              <div id="compPctA" class="font-display text-2xl font-bold text-sky-400">43.8%</div>
+              <div class="text-xs text-slate-400">National Share</div>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+            <div id="compBarA" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- VS Center Insight -->
+        <div class="lg:col-span-1 flex flex-col items-center justify-center text-center py-2">
+          <div class="w-11 h-11 rounded-full bg-slate-900 border border-white/15 flex items-center justify-center font-display font-extrabold text-xs text-amber-300 shadow-lg">
+            VS
+          </div>
+        </div>
+
+        <!-- Right Contender -->
+        <div class="lg:col-span-5 bg-slate-950/80 border border-rose-500/30 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="compFlagB" class="inline-flex items-center"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Entity B</span>
+            </div>
+            <span id="compBadgeB" class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 text-[11px] font-semibold">Rank #3</span>
+          </div>
+          <select id="compSelectB" onchange="updateComparison()" class="w-full px-3.5 py-2.5 pr-9 rounded-xl bg-slate-900 border border-white/10 text-sm font-semibold text-white focus:outline-none focus:border-rose-400 cursor-pointer">
+          </select>
+          <div class="pt-2 flex items-baseline justify-between">
+            <div>
+              <div id="compCountB" class="font-display text-3xl sm:text-4xl font-extrabold text-white">299</div>
+              <div class="text-xs text-slate-400">Active Startups</div>
+            </div>
+            <div class="text-right">
+              <div id="compPctB" class="font-display text-2xl font-bold text-rose-400">5.9%</div>
+              <div class="text-xs text-slate-400">National Share</div>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+            <div id="compBarB" class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: 13.4%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Comparison Takeaway Box -->
+      <div id="compSummaryBox" class="mt-6 p-4 rounded-2xl bg-slate-950/90 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+          <p id="compNarrative" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="shrink-0 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-amber-300" id="compCombinedStat">
+          Combined: 705 startups (13.81%)
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-slate-950/80 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Data Source: <strong class="text-slate-200">MYStartup Portal</strong> • Updated as of 15/12/2026</span>
+      </div>
+      <div class="text-center sm:text-right">
+        <span>Powered by <strong class="text-slate-200">MOSTI & Cradle Fund</strong> • Malaysia Startup Ecosystem Roadmap (SUPER 2021–2030)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL INSPECTOR MODAL -->
+  <div id="inspectorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-7 border border-white/15 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeInspector()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modalContent" class="space-y-5">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. EXACT MYSTARTUP PORTAL DATASETS (15/12/2026)
+    // ==========================================
+    const TOTAL_ONBOARDED = 5520;
+    const TOTAL_ACTIVE = 5104;
+    const YOY_GROWTH = 4.03;
+
+    // Crisp, recognizable inline SVG flags for all 16 Malaysian States & Federal Territories
+    const stateFlagsSVG = {
+      'Selangor': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Selangor Flag">
+        <rect width="28" height="18" fill="#FACC15"/>
+        <rect width="14" height="9" fill="#DC2626"/>
+        <rect x="14" y="9" width="14" height="9" fill="#DC2626"/>
+        <circle cx="6.2" cy="4.5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="7.1" cy="4.5" r="2.1" fill="#DC2626"/>
+        <polygon points="8.6,2.8 9.0,4.0 10.2,4.0 9.2,4.7 9.6,5.9 8.6,5.2 7.6,5.9 8.0,4.7 7.0,4.0 8.2,4.0" fill="#FFFFFF"/>
+      </svg>`,
+      'Kuala Lumpur': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Kuala Lumpur Flag">
+        <rect width="28" height="18" fill="#FFFFFF"/>
+        <rect y="0" width="28" height="2.6" fill="#DC2626"/>
+        <rect y="5.1" width="28" height="2.6" fill="#DC2626"/>
+        <rect y="10.2" width="28" height="2.6" fill="#DC2626"/>
+        <rect y="15.4" width="28" height="2.6" fill="#DC2626"/>
+        <rect width="14" height="10.2" fill="#1D4ED8"/>
+        <circle cx="5.8" cy="5.1" r="2.8" fill="#FACC15"/>
+        <circle cx="6.7" cy="5.1" r="2.2" fill="#1D4ED8"/>
+        <circle cx="8.9" cy="5.1" r="1.7" fill="#FACC15"/>
+      </svg>`,
+      'Penang': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Penang Flag">
+        <rect x="0" width="9.3" height="18" fill="#38BDF8"/>
+        <rect x="9.3" width="9.4" height="18" fill="#FFFFFF"/>
+        <rect x="18.7" width="9.3" height="18" fill="#FACC15"/>
+        <rect x="13.4" y="8" width="1.2" height="6" fill="#78350F"/>
+        <circle cx="14" cy="6.8" r="2.6" fill="#16A34A"/>
+        <path d="M11 14 Q14 12.2 17 14 Z" fill="#15803D"/>
+      </svg>`,
+      'Johor': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Johor Flag">
+        <rect width="28" height="18" fill="#1E3A8A"/>
+        <rect width="13" height="10" fill="#DC2626"/>
+        <circle cx="5.5" cy="5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="6.4" cy="5" r="2.1" fill="#DC2626"/>
+        <polygon points="8.3,3.3 8.7,4.4 9.9,4.4 8.9,5.1 9.3,6.2 8.3,5.5 7.3,6.2 7.7,5.1 6.7,4.4 7.9,4.4" fill="#FFFFFF"/>
+      </svg>`,
+      'Sarawak': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Sarawak Flag">
+        <rect width="28" height="18" fill="#FACC15"/>
+        <polygon points="0,0 7,0 28,13.5 28,18 21,18 0,4.5" fill="#111827"/>
+        <polygon points="7,0 14,0 28,9 28,13.5" fill="#DC2626"/>
+        <circle cx="14" cy="9" r="3" fill="#FACC15"/>
+        <circle cx="14" cy="9" r="1.4" fill="#DC2626"/>
+      </svg>`,
+      'Sabah': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Sabah Flag">
+        <rect y="0" width="28" height="6" fill="#38BDF8"/>
+        <rect y="6" width="28" height="6" fill="#FFFFFF"/>
+        <rect y="12" width="28" height="6" fill="#DC2626"/>
+        <rect width="12" height="9" fill="#93C5FD"/>
+        <polygon points="1.5,8 4.5,3.5 6,5 7.5,3 10.5,8" fill="#1E3A8A"/>
+      </svg>`,
+      'Perak': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Perak Flag">
+        <rect y="0" width="28" height="6" fill="#FFFFFF"/>
+        <rect y="6" width="28" height="6" fill="#FACC15"/>
+        <rect y="12" width="28" height="6" fill="#111827"/>
+      </svg>`,
+      'Negeri Sembilan': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Negeri Sembilan Flag">
+        <rect width="28" height="18" fill="#FACC15"/>
+        <polygon points="0,0 14,0 14,9" fill="#DC2626"/>
+        <polygon points="0,0 0,9 14,9" fill="#111827"/>
+      </svg>`,
+      'Kedah': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Kedah Flag">
+        <rect width="28" height="18" fill="#DC2626"/>
+        <circle cx="6.5" cy="5.5" r="3.4" fill="#16A34A" stroke="#FACC15" stroke-width="0.9"/>
+        <path d="M4.5 5.8 A2.2 2.2 0 0 0 8.5 5.8" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
+        <rect x="5" y="3.5" width="3" height="2" rx="0.5" fill="#FACC15"/>
+      </svg>`,
+      'Malacca': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Malacca Flag">
+        <rect y="9" width="28" height="9" fill="#FFFFFF"/>
+        <rect x="13" y="0" width="15" height="9" fill="#DC2626"/>
+        <rect x="0" y="0" width="13" height="9" fill="#1D4ED8"/>
+        <circle cx="5.5" cy="4.5" r="2.4" fill="#FACC15"/>
+        <circle cx="6.4" cy="4.5" r="1.9" fill="#1D4ED8"/>
+        <circle cx="8.4" cy="4.5" r="1.2" fill="#FACC15"/>
+      </svg>`,
+      'Pahang': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Pahang Flag">
+        <rect y="0" width="28" height="9" fill="#FFFFFF"/>
+        <rect y="9" width="28" height="9" fill="#111827"/>
+      </svg>`,
+      'Terengganu': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Terengganu Flag">
+        <rect width="28" height="18" fill="#FFFFFF"/>
+        <rect x="3" y="2.2" width="22" height="13.6" fill="#111827"/>
+        <circle cx="13" cy="9" r="3.4" fill="#FFFFFF"/>
+        <circle cx="14.2" cy="9" r="2.7" fill="#111827"/>
+        <polygon points="16.5,7.2 17.0,8.4 18.2,8.4 17.2,9.2 17.6,10.4 16.5,9.7 15.4,10.4 15.8,9.2 14.8,8.4 16.0,8.4" fill="#FFFFFF"/>
+      </svg>`,
+      'Kelantan': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Kelantan Flag">
+        <rect width="28" height="18" fill="#DC2626"/>
+        <path d="M10.5 9.5 A3.6 3.6 0 0 0 17.5 9.5" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="14" cy="7.2" r="1.4" fill="#FFFFFF"/>
+        <line x1="11.5" y1="5" x2="11.5" y2="12" stroke="#FFFFFF" stroke-width="0.9"/>
+        <line x1="16.5" y1="5" x2="16.5" y2="12" stroke="#FFFFFF" stroke-width="0.9"/>
+      </svg>`,
+      'Putrajaya': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Putrajaya Flag">
+        <rect x="0" width="7.5" height="18" fill="#1D4ED8"/>
+        <rect x="7.5" width="13" height="18" fill="#FACC15"/>
+        <rect x="20.5" width="7.5" height="18" fill="#1D4ED8"/>
+        <rect x="11.5" y="6" width="5" height="6" rx="1.5" fill="#DC2626" stroke="#111827" stroke-width="0.7"/>
+        <circle cx="14" cy="4.2" r="1.2" fill="#1D4ED8"/>
+      </svg>`,
+      'Labuan': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Labuan Flag">
+        <rect y="0" width="28" height="6" fill="#DC2626"/>
+        <rect y="6" width="28" height="6" fill="#FFFFFF"/>
+        <rect y="12" width="28" height="6" fill="#1D4ED8"/>
+        <circle cx="13" cy="9" r="2.3" fill="#FACC15"/>
+        <circle cx="13.8" cy="9" r="1.8" fill="#FFFFFF"/>
+        <circle cx="15.8" cy="9" r="1.2" fill="#FACC15"/>
+      </svg>`,
+      'Perlis': `<svg viewBox="0 0 28 18" class="w-7 h-[18px] rounded-[3px] border border-white/25 shadow-sm shrink-0" aria-label="Perlis Flag">
+        <rect y="0" width="28" height="9" fill="#FACC15"/>
+        <rect y="9" width="28" height="9" fill="#1E3A8A"/>
+      </svg>`
+    };
+
+    const industryData = [
+      { 
+        name: 'Financial Services', 
+        pct: 26.0, 
+        estCount: 1327, 
+        color: '#F43F5E', 
+        desc: 'Encompasses Fintech Lending, e-Payment, Wealthtech, Insurtech, and Blockchain financial infrastructure.',
+        sectors: ['Fintech Lending', 'e-payment', 'Wealthtech', 'Insurtech', 'Blockchain']
+      },
+      { 
+        name: 'Retail & Marketplace', 
+        pct: 24.0, 
+        estCount: 1225, 
+        color: '#FACC15', 
+        desc: 'Driven by e-Commerce, Sharing Economy / Consumer platforms, and Marketingtech digital commerce.',
+        sectors: ['Marketingtech', 'e-Commerce', 'Sharing Economy/Consumer', 'Foodtech', 'Gaming & Sports']
+      },
+      { 
+        name: 'Advanced Technologies', 
+        pct: 20.6, 
+        estCount: 1051, 
+        color: '#38BDF8', 
+        desc: 'Includes AI, Big Data & Analytics, IoT, Robotics, Blockchain, Cybersecurity, Semiconductor, and Development Tools.',
+        sectors: ['Development Tool', 'App Development', 'Artificial Intelligence', 'Big Data & Analytics', 'Internet of Things', 'Robotics', 'Cybersecurity', 'Semiconductor', 'Spacetech', 'Industrial Software', 'Molecular Electronics', '3D/4D Printing']
+      },
+      { 
+        name: 'Healthcare & Education', 
+        pct: 11.5, 
+        estCount: 587, 
+        color: '#10B981', 
+        desc: 'Anchored by Healthtech (339), Edtech (247), Biotechnology (87), Hrtech (95), and Legaltech (84) innovation across Malaysia.',
+        sectors: ['Healthtech', 'Edtech', 'Biotechnology', 'Hrtech', 'Legaltech']
+      },
+      { 
+        name: 'Sustainability & Environment', 
+        pct: 10.2, 
+        estCount: 521, 
+        color: '#A855F7', 
+        desc: 'Covers Agtech, Foodtech, ESG, Renewable Energy, Greentech, Cleantech, Material Innovation, and Energy Storage.',
+        sectors: ['Agtech', 'ESG', 'Renewable Energy', 'Greentech', 'Cleantech', 'Material Innovation', 'Energy Storage']
+      },
+      { 
+        name: 'Logistics & Infrastructure', 
+        pct: 7.7, 
+        estCount: 393, 
+        color: '#FB923C', 
+        desc: 'Includes Logistics (186), Proptech (124), Infrastructure (62), Automotive (42), and Supply Chain (14).',
+        sectors: ['Logistics', 'Proptech', 'Infrastructure', 'Automotive', 'Supply Chain']
+      }
+    ];
+
+    const regionalCorridors = [
+      {
+        id: 'all',
+        name: 'All Malaysia (National Baseline)',
+        shortName: 'All Malaysia',
+        states: ['Selangor', 'Kuala Lumpur', 'Penang', 'Johor', 'Sarawak', 'Sabah'],
+        stateSummary: 'All 16 States & Federal Territories',
+        startups: 5104,
+        pct: 100.0,
+        badge: 'NATIONAL',
+        accent: 'sky',
+        headline: '5,104 Active Startups Across 39 Specialized Verticals',
+        summary: 'Malaysia’s national startup ecosystem is anchored by Marketingtech (566), e-Commerce (565), and Fintech Lending (424), with rapid expansion in AI, Healthtech, and Green Economy verticals under SUPER 2021–2030.',
+        flagshipExamples: ['Carsome', 'TNG Digital', 'Aerodyne', 'StoreHub', 'Respond.io', 'EasyParcel'],
+        specializations: [] // empty = all 39 sectors
+      },
+      {
+        id: 'central',
+        name: 'Central Hub: KL & Selangor',
+        shortName: 'KL & Selangor',
+        states: ['Selangor', 'Kuala Lumpur'],
+        stateSummary: 'Selangor (2,234) + Kuala Lumpur (1,838)',
+        startups: 4072,
+        pct: 79.78,
+        badge: '79.78% SHARE',
+        accent: 'amber',
+        headline: 'Fintech, Enterprise SaaS & AI, e-Commerce & Mobility Powerhouse',
+        summary: 'Dominates Malaysia’s venture capital flow, corporate innovation labs, and regional HQs across Cyberjaya, Petaling Jaya, Bangsar South, and KLCC.',
+        flagshipExamples: ['TNG Digital', 'Funding Societies', 'Boost', 'Versa', 'Respond.io', 'StoreHub', 'Carsome'],
+        specializations: [
+          'Marketingtech', 'e-Commerce', 'Fintech Lending', 'Sharing Economy/Consumer',
+          'Healthtech', 'Development Tool', 'Artificial Intelligence', 'e-payment',
+          'Wealthtech', 'Insurtech', 'Automotive', 'Proptech', 'Big Data & Analytics', 'Hrtech', 'Legaltech'
+        ]
+      },
+      {
+        id: 'northern',
+        name: 'Northern Corridor: Penang & Kedah',
+        shortName: 'Penang & Kedah',
+        states: ['Penang', 'Kedah'],
+        stateSummary: 'Penang (299) + Kedah (40)',
+        startups: 339,
+        pct: 6.64,
+        badge: 'E&E / DEEP TECH',
+        accent: 'sky',
+        headline: 'Hardware, Semiconductor, IoT, Industrial Software & Logistics',
+        summary: 'Leveraging 50+ years of E&E and Kulim Hi-Tech manufacturing excellence ("Silicon Valley of the East") to build deep-tech hardware, robotics, and regional fulfillment platforms.',
+        flagshipExamples: ['EasyParcel', 'Exabytes', 'ViTrox Innovation', ' SkyeChip Ecosystem'],
+        specializations: [
+          'Semiconductor', 'Internet of Things', 'Industrial Software', 'Robotics',
+          'Logistics', 'Material Innovation', '3D/4D Printing', 'Molecular Electronics',
+          'Artificial Intelligence', 'Development Tool', 'Supply Chain'
+        ]
+      },
+      {
+        id: 'southern',
+        name: 'Southern Gateway: Johor & Malacca',
+        shortName: 'Johor & Malacca',
+        states: ['Johor', 'Malacca'],
+        stateSummary: 'Johor (189) + Malacca (40)',
+        startups: 229,
+        pct: 4.49,
+        badge: 'JS-SEZ CORRIDOR',
+        accent: 'rose',
+        headline: 'Cross-Border Logistics, Supply Chain, Proptech & Greentech',
+        summary: 'Propelled by the Johor–Singapore Special Economic Zone (JS-SEZ), cross-border trade, smart industrial parks, and data-centre sustainability infrastructure.',
+        flagshipExamples: ['Iskandar Innovation Hubs', 'Cross-Border Logistics Tech', 'Smart Port & Data Centre ESG'],
+        specializations: [
+          'Logistics', 'Supply Chain', 'Proptech', 'Greentech', 'Infrastructure',
+          'Energy Storage', 'Cleantech', 'e-Commerce', 'Automotive', 'Internet of Things'
+        ]
+      },
+      {
+        id: 'borneo',
+        name: 'East Malaysia: Sarawak & Sabah',
+        shortName: 'Sarawak & Sabah',
+        states: ['Sarawak', 'Sabah'],
+        stateSummary: 'Sarawak (178) + Sabah (78)',
+        startups: 256,
+        pct: 5.02,
+        badge: 'GREEN & BORNEO',
+        accent: 'emerald',
+        headline: 'Agtech, Renewable Energy, Cleantech, ESG & Digital Public Services',
+        summary: 'Anchored by Sarawak Digital Economy Corporation (SDEC), TEGAS Digital Village, and Sabah Creative Economy & Innovation Centre (SCENIC) driving Borneo’s green transition.',
+        flagshipExamples: ['TEGAS Digital Village', 'SDEC Innovation Hubs', 'Borneo Biodiversity & Agtech Ventures'],
+        specializations: [
+          'Agtech', 'Renewable Energy', 'Cleantech', 'ESG', 'Foodtech',
+          'Biotechnology', 'Greentech', 'Edtech', 'e-payment', 'Sharing Economy/Consumer'
+        ]
+      },
+      {
+        id: 'heartland',
+        name: 'East Coast & Heartland Hubs',
+        shortName: 'Perak, N9, EC & FTs',
+        states: ['Perak', 'Negeri Sembilan', 'Pahang', 'Terengganu', 'Kelantan', 'Putrajaya', 'Labuan', 'Perlis'],
+        stateSummary: 'Perak (66), N9 (61), Pahang (24), Trg (19), Kel (15), Putrajaya (8), Labuan (3), Perlis (2)',
+        startups: 208,
+        pct: 4.08,
+        badge: 'EMERGING HUBS',
+        accent: 'purple',
+        headline: 'Agtech, Foodtech, Halal Digital Economy, Edtech & GovTech Pilots',
+        summary: 'Spans Greater Klang Valley spillover (Negeri Sembilan, Perak), Putrajaya GovTech sandboxes, Labuan digital finance, and East Coast consumer/halal commerce.',
+        flagshipExamples: ['Putrajaya Sandbox Pilots', 'Ipoh Digital Creative Cluster', 'East Coast Halal & Agtech'],
+        specializations: [
+          'Agtech', 'Foodtech', 'Edtech', 'Healthtech', 'Sharing Economy/Consumer',
+          'e-Commerce', 'Blockchain', 'Cybersecurity', 'Renewable Energy'
+        ]
+      }
+    ];
+
+    const stateData = [
+      { name: 'Selangor', count: 2234, pct: 43.77, isKV: true, region: 'Central (Klang Valley)', note: 'Malaysia’s #1 startup powerhouse, anchoring Cyberjaya, Petaling Jaya, and Subang tech corridors.' },
+      { name: 'Kuala Lumpur', count: 1838, pct: 36.01, isKV: true, region: 'Federal Territory (Klang Valley)', note: 'Primary hub for Fintech (TNG Digital, Boost, Versa), Enterprise SaaS & AI (Respond.io, StoreHub), e-Commerce, and regional HQs.' },
+      { name: 'Penang', count: 299, pct: 5.86, isKV: false, region: 'Northern Region', note: 'Silicon Valley of the East—strongest concentration in Hardware, Semiconductor, IoT, Industrial Software, Robotics, and Logistics (EasyParcel).' },
+      { name: 'Johor', count: 189, pct: 3.70, isKV: false, region: 'Southern Region', note: 'Heavily oriented toward Cross-Border Logistics, Supply Chain, Proptech, and Greentech/Data Centre infrastructure.' },
+      { name: 'Sarawak', count: 178, pct: 3.49, isKV: false, region: 'East Malaysia (Borneo)', note: 'Strong digital economy push led by TEGAS & SDEC, focusing on Agtech, Renewable Energy, Cleantech, ESG, and Digital Public Services.' },
+      { name: 'Sabah', count: 78, pct: 1.53, isKV: false, region: 'East Malaysia (Borneo)', note: 'Growing hub for Agtech, Renewable Energy, eco-tourism tech, and Borneo digital entrepreneurship.' },
+      { name: 'Perak', count: 66, pct: 1.29, isKV: false, region: 'Northern Region', note: 'Emerging Ipoh digital creative cluster, agtech, and SME SaaS adoption.' },
+      { name: 'Negeri Sembilan', count: 61, pct: 1.20, isKV: false, region: 'Central Region', note: 'Spillover growth from Greater Klang Valley and Nilai/Seremban industrial corridors.' },
+      { name: 'Kedah', count: 40, pct: 0.78, isKV: false, region: 'Northern Region', note: 'Supported by Kulim Hi-Tech Park ecosystem and northern agricultural innovation.' },
+      { name: 'Malacca', count: 40, pct: 0.78, isKV: false, region: 'Southern Region', note: 'Focus on smart tourism, heritage commerce, and green technology initiatives.' },
+      { name: 'Pahang', count: 24, pct: 0.47, isKV: false, region: 'East Coast', note: 'East Coast digital adoption in agtech, eco-tourism, and logistics.' },
+      { name: 'Terengganu', count: 19, pct: 0.37, isKV: false, region: 'East Coast', note: 'Growing student-led tech entrepreneurship and energy sector support services.' },
+      { name: 'Kelantan', count: 15, pct: 0.29, isKV: false, region: 'East Coast', note: 'Micro-commerce, halal digital economy, and local consumer apps.' },
+      { name: 'Putrajaya', count: 8, pct: 0.16, isKV: true, region: 'Federal Territory (Klang Valley)', note: 'Administrative capital hosting GovTech, smart city pilots, and public-sector sandbox initiatives.' },
+      { name: 'Labuan', count: 3, pct: 0.06, isKV: false, region: 'Federal Territory (Borneo)', note: 'International business & financial centre supporting niche digital asset and fintech ventures.' },
+      { name: 'Perlis', count: 2, pct: 0.04, isKV: false, region: 'Northern Region', note: 'Early-stage university spin-offs and cross-border northern trade tech.' }
+    ];
+
+    const techSectors = [
+      { rank: 1, name: 'Marketingtech', count: 566, pct: 11.09, tags: ['top10', 'top15', 'fintech'], color: '#F43F5E' },
+      { rank: 2, name: 'e-Commerce', count: 565, pct: 11.07, tags: ['top10', 'top15', 'fintech'], color: '#FB7185' },
+      { rank: 3, name: 'Fintech Lending', count: 424, pct: 8.31, tags: ['top10', 'top15', 'fintech'], color: '#FACC15' },
+      { rank: 4, name: 'Sharing Economy/Consumer', count: 378, pct: 7.41, tags: ['top10', 'top15', 'fintech'], color: '#F59E0B' },
+      { rank: 5, name: 'Healthtech', count: 339, pct: 6.64, tags: ['top10', 'top15'], color: '#10B981' },
+      { rank: 6, name: 'Development Tool', count: 296, pct: 5.80, tags: ['top10', 'top15', 'deeptech'], color: '#38BDF8' },
+      { rank: 7, name: 'Edtech', count: 247, pct: 4.84, tags: ['top10', 'top15'], color: '#818CF8' },
+      { rank: 8, name: 'Logistics', count: 186, pct: 3.64, tags: ['top10', 'top15'], color: '#A855F7' },
+      { rank: 9, name: 'Foodtech', count: 159, pct: 3.12, tags: ['top10', 'top15', 'sustainability'], color: '#EC4899' },
+      { rank: 10, name: 'App Development', count: 153, pct: 3.00, tags: ['top10', 'top15'], color: '#14B8A6' },
+      { rank: 11, name: 'Agtech', count: 141, pct: 2.76, tags: ['top15', 'sustainability'], color: '#22C55E' },
+      { rank: 12, name: 'Artificial Intelligence', count: 139, pct: 2.72, tags: ['top15', 'deeptech'], color: '#0EA5E9' },
+      { rank: 13, name: 'Proptech', count: 124, pct: 2.43, tags: ['top15', 'fintech'], color: '#EAB308' },
+      { rank: 14, name: 'Big Data & Analytics', count: 123, pct: 2.41, tags: ['top15', 'deeptech'], color: '#3B82F6' },
+      { rank: 15, name: 'Internet of Things', count: 105, pct: 2.06, tags: ['top15', 'deeptech'], color: '#6366F1' },
+      { rank: 16, name: 'ESG', count: 103, pct: 2.02, tags: ['sustainability'], color: '#84CC16' },
+      { rank: 17, name: 'Hrtech', count: 95, pct: 1.86, tags: [], color: '#8B5CF6' },
+      { rank: 18, name: 'Robotics', count: 93, pct: 1.82, tags: ['deeptech'], color: '#06B6D4' },
+      { rank: 19, name: 'Biotechnology', count: 87, pct: 1.70, tags: ['deeptech', 'sustainability'], color: '#34D399' },
+      { rank: 20, name: 'Legaltech', count: 84, pct: 1.65, tags: [], color: '#A78BFA' },
+      { rank: 21, name: 'Gaming & Sports', count: 76, pct: 1.49, tags: [], color: '#F472B6' },
+      { rank: 22, name: 'Cybersecurity', count: 73, pct: 1.43, tags: ['deeptech'], color: '#60A5FA' },
+      { rank: 23, name: 'Renewable Energy', count: 73, pct: 1.43, tags: ['sustainability'], color: '#4ADE80' },
+      { rank: 24, name: 'Blockchain', count: 63, pct: 1.23, tags: ['fintech', 'deeptech'], color: '#FBBF24' },
+      { rank: 25, name: 'Infrastructure', count: 62, pct: 1.21, tags: [], color: '#94A3B8' },
+      { rank: 26, name: 'Greentech', count: 53, pct: 1.04, tags: ['sustainability'], color: '#16A34A' },
+      { rank: 27, name: 'Cleantech', count: 50, pct: 0.98, tags: ['sustainability'], color: '#059669' },
+      { rank: 28, name: 'Material Innovation', count: 47, pct: 0.92, tags: ['deeptech', 'sustainability'], color: '#2DD4BF' },
+      { rank: 29, name: 'e-payment', count: 46, pct: 0.90, tags: ['fintech'], color: '#F97316' },
+      { rank: 30, name: 'Automotive', count: 42, pct: 0.82, tags: [], color: '#EF4444' },
+      { rank: 31, name: 'Wealthtech', count: 33, pct: 0.65, tags: ['fintech'], color: '#D97706' },
+      { rank: 32, name: 'Semiconductor', count: 19, pct: 0.37, tags: ['deeptech'], color: '#2563EB' },
+      { rank: 33, name: 'Energy Storage', count: 17, pct: 0.33, tags: ['sustainability', 'deeptech'], color: '#65A30D' },
+      { rank: 34, name: 'Supply Chain', count: 14, pct: 0.27, tags: [], color: '#EA580C' },
+      { rank: 35, name: 'Insurtech', count: 13, pct: 0.25, tags: ['fintech'], color: '#DB2777' },
+      { rank: 36, name: 'Spacetech', count: 7, pct: 0.14, tags: ['deeptech'], color: '#7C3AED' },
+      { rank: 37, name: 'Industrial Software', count: 6, pct: 0.12, tags: ['deeptech'], color: '#475569' },
+      { rank: 38, name: 'Molecular Electronics', count: 2, pct: 0.04, tags: ['deeptech'], color: '#0284C7' },
+      { rank: 39, name: '3D/4D Printing', count: 1, pct: 0.02, tags: ['deeptech'], color: '#64748B' }
+    ];
+
+    // ==========================================
+    // 2. STATE & INITIALIZATION
+    // ==========================================
+    let industryChartInstance = null;
+    let techPieChartInstance = null;
+    let currentIndustryChartType = 'bar';
+    let currentTechPieMode = 'top15';
+    let highlightKlangValley = false;
+    let currentStateFilter = 'all';
+    let currentTechCategory = 'all';
+    let selectedRegionId = 'all';
+    let selectedIndustryClusterIdx = null;
+    let currentCompareMode = 'state';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      animateCounters();
+      renderIndustrySection();
+      renderStatesGrid();
+      renderRegionalExplorer();
+      buildTechPieChart('top15');
+      renderTechSectors();
+      initComparator();
+    });
+
+    // ==========================================
+    // 3. ANIMATED HERO COUNTERS
+    // ==========================================
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(easeOut * target);
+          el.textContent = current.toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(update);
+      });
+
+      document.querySelectorAll('.counter-float').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const current = (easeOut * target).toFixed(2);
+          el.textContent = current;
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toFixed(2);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    // ==========================================
+    // 4. INDUSTRY CHART & LIST
+    // ==========================================
+    function renderIndustrySection() {
+      const listEl = document.getElementById('industryList');
+      listEl.innerHTML = industryData.map((item, idx) => `
+        <div onclick="filterByIndustryCluster(${idx})" class="p-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-900 border ${selectedIndustryClusterIdx === idx ? 'border-sky-400 bg-sky-500/10' : 'border-white/5 hover:border-white/15'} flex items-center justify-between gap-3 cursor-pointer transition group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${item.color}"></span>
+            <div class="min-w-0">
+              <span class="text-xs sm:text-sm font-medium text-slate-200 truncate block group-hover:text-white">${item.name}</span>
+              <span class="text-[10px] text-slate-400 truncate block">${item.sectors.slice(0, 3).join(', ')}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] text-slate-400 hidden sm:inline">~${item.estCount.toLocaleString()}</span>
+            <span class="font-display font-bold text-xs sm:text-sm text-white px-2 py-0.5 rounded-md bg-white/5">${item.pct.toFixed(1)}%</span>
+          </div>
+        </div>
+      `).join('');
+
+      if (currentIndustryChartType !== 'cards') {
+        buildIndustryChart(currentIndustryChartType);
+      }
+    }
+
+    function filterByIndustryCluster(idx) {
+      selectedIndustryClusterIdx = selectedIndustryClusterIdx === idx ? null : idx;
+      selectedRegionId = 'all';
+      renderIndustrySection();
+      renderRegionalExplorer();
+      renderTechSectors();
+      if (selectedIndustryClusterIdx !== null) {
+        document.getElementById('technologies').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function switchIndustryChart(type) {
+      currentIndustryChartType = type;
+      const btnBar = document.getElementById('btnIndBar');
+      const btnDonut = document.getElementById('btnIndDonut');
+      const btnCards = document.getElementById('btnIndCards');
+      const chartWrapper = document.getElementById('industryChartWrapper');
+
+      [btnBar, btnDonut, btnCards].forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer';
+      });
+
+      if (type === 'bar') {
+        btnBar.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+        chartWrapper.classList.remove('hidden');
+        buildIndustryChart('bar');
+      } else if (type === 'doughnut') {
+        btnDonut.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+        chartWrapper.classList.remove('hidden');
+        buildIndustryChart('doughnut');
+      } else {
+        btnCards.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+        chartWrapper.classList.add('hidden');
+      }
+    }
+
+    function buildIndustryChart(type) {
+      const ctx = document.getElementById('industryChart').getContext('2d');
+      if (industryChartInstance) industryChartInstance.destroy();
+
+      const labels = industryData.map(d => d.name);
+      const values = industryData.map(d => d.pct);
+      const colors = industryData.map(d => d.color);
+
+      industryChartInstance = new Chart(ctx, {
+        type: type,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Ecosystem Share (%)',
+            data: values,
+            backgroundColor: colors,
+            borderColor: type === 'doughnut' ? '#0F172A' : colors,
+            borderWidth: type === 'doughnut' ? 3 : 0,
+            borderRadius: type === 'bar' ? 8 : 0,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: type === 'bar' ? 'y' : 'x',
+          cutout: type === 'doughnut' ? '64%' : undefined,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              openInspector('industry', elements[0].index);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.95)',
+              titleColor: '#F8FAFC',
+              bodyColor: '#CBD5E1',
+              borderColor: 'rgba(255,255,255,0.15)',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 12,
+              callbacks: {
+                label: (ctx) => ` Share: ${ctx.parsed.x ?? ctx.parsed}% (~${Math.round(5104 * ((ctx.parsed.x ?? ctx.parsed)/100)).toLocaleString()} startups)`
+              }
+            }
+          },
+          scales: type === 'bar' ? {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.06)' },
+              ticks: { color: '#94A3B8', font: { size: 11 }, callback: v => v + '%' },
+              max: 30
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#E2E8F0', font: { size: 11, weight: '600' } }
+            }
+          } : {}
+        }
+      });
+    }
+
+    // ==========================================
+    // 5. STATES HUBS & KLANG VALLEY HIGHLIGHT
+    // ==========================================
+    function toggleKlangValleyHighlight() {
+      highlightKlangValley = !highlightKlangValley;
+      const btn = document.getElementById('kvToggleBtn');
+      const banner = document.getElementById('kvBanner');
+
+      if (highlightKlangValley) {
+        btn.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-300');
+        btn.classList.remove('bg-amber-400/10', 'text-amber-300');
+        banner.classList.add('ring-2', 'ring-amber-400', 'shadow-lg', 'shadow-amber-500/20');
+      } else {
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'border-amber-300');
+        btn.classList.add('bg-amber-400/10', 'text-amber-300');
+        banner.classList.remove('ring-2', 'ring-amber-400', 'shadow-lg', 'shadow-amber-500/20');
+      }
+      renderStatesGrid();
+    }
+
+    function filterStates(filter) {
+      currentStateFilter = filter;
+      document.querySelectorAll('.state-pill').forEach(btn => {
+        if (btn.dataset.stateFilter === filter) {
+          btn.className = 'state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-950 transition cursor-pointer';
+        } else {
+          btn.className = 'state-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 transition cursor-pointer';
+        }
+      });
+      renderStatesGrid();
+    }
+
+    function renderStatesGrid() {
+      const grid = document.getElementById('statesGrid');
+      const maxCount = 2234; // Selangor max for proportional bar
+
+      if (currentStateFilter === 'top8') {
+        const top8 = stateData.slice(0, 8);
+        const others = stateData.slice(8);
+        const othersSum = others.reduce((acc, s) => acc + s.count, 0);
+        const othersPct = ((othersSum / TOTAL_ACTIVE) * 100).toFixed(1);
+
+        let html = top8.map((state, idx) => {
+          const relWidth = Math.max((state.count / maxCount) * 100, 2);
+          const isHighlighted = highlightKlangValley && state.isKV;
+          const isDimmed = highlightKlangValley && !state.isKV;
+          return `
+            <div onclick="openInspector('state', ${idx})" 
+                 class="p-3 rounded-xl border transition cursor-pointer ${
+                   isHighlighted 
+                     ? 'bg-amber-400/15 border-amber-400/60 shadow-md shadow-amber-500/10' 
+                     : isDimmed 
+                       ? 'bg-slate-950/40 border-white/5 opacity-45 hover:opacity-100' 
+                       : 'bg-slate-950/75 border-white/5 hover:border-sky-400/40 hover:bg-slate-900'
+                 }">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 w-4 shrink-0">#${idx + 1}</span>
+                  ${stateFlagsSVG[state.name] || ''}
+                  <span class="text-xs sm:text-sm font-semibold text-white truncate">${state.name}</span>
+                  ${state.isKV ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">KV</span>' : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-display font-bold text-xs sm:text-sm text-white">${state.count.toLocaleString()}</span>
+                  <span class="text-[11px] text-slate-400 ml-1">(${state.pct}%)</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bar-fill ${state.isKV ? 'bg-gradient-to-r from-amber-400 to-rose-500' : 'bg-sky-400'}" style="width: ${relWidth}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Aggregated Others (8 States/FTs) card
+        html += `
+          <div onclick="filterStates('all')" 
+               class="sm:col-span-2 p-3.5 rounded-xl border border-dashed border-white/20 bg-slate-900/60 hover:bg-slate-900 hover:border-sky-400/50 transition cursor-pointer">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white/10 text-[11px] font-bold text-slate-300">+8 States</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">Others (Kedah, Malacca, Pahang, Terengganu, Kelantan, Putrajaya, Labuan, Perlis)</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-display font-bold text-xs sm:text-sm text-white">${othersSum}</span>
+                <span class="text-[11px] text-slate-400 ml-1">(${othersPct}%)</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-sky-400">Click to expand all 16 individual state flags & metrics →</div>
+          </div>
+        `;
+        grid.innerHTML = html;
+        return;
+      }
+
+      const filtered = stateData.filter(s => {
+        if (currentStateFilter === 'kv') return s.isKV;
+        if (currentStateFilter === 'emerging') return !s.isKV;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map((state) => {
+        const originalIdx = stateData.findIndex(x => x.name === state.name);
+        const relWidth = Math.max((state.count / maxCount) * 100, 2);
+        const isHighlighted = highlightKlangValley && state.isKV;
+        const isDimmed = highlightKlangValley && !state.isKV;
+
+        return `
+          <div onclick="openInspector('state', ${originalIdx})" 
+               class="p-3 rounded-xl border transition cursor-pointer ${
+                 isHighlighted 
+                   ? 'bg-amber-400/15 border-amber-400/60 shadow-md shadow-amber-500/10' 
+                   : isDimmed 
+                     ? 'bg-slate-950/40 border-white/5 opacity-45 hover:opacity-100' 
+                     : 'bg-slate-950/75 border-white/5 hover:border-sky-400/40 hover:bg-slate-900'
+               }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-bold text-slate-500 w-5 shrink-0">#${originalIdx + 1}</span>
+                ${stateFlagsSVG[state.name] || ''}
+                <span class="text-xs sm:text-sm font-semibold text-white truncate">${state.name}</span>
+                ${state.isKV ? '<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">KV</span>' : ''}
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-display font-bold text-xs sm:text-sm text-white">${state.count.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-400 ml-1">(${state.pct.toFixed(2)}%)</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bar-fill ${state.isKV ? 'bg-gradient-to-r from-amber-400 to-rose-500' : 'bg-sky-400'}" style="width: ${relWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 5B. REGIONAL SPECIALIZATION EXPLORER (DATASET 3)
+    // ==========================================
+    function selectRegionCorridor(regionId) {
+      selectedRegionId = regionId;
+      selectedIndustryClusterIdx = null;
+      renderIndustrySection();
+      renderRegionalExplorer();
+      renderTechSectors();
+    }
+
+    function renderRegionalExplorer() {
+      const cardsGrid = document.getElementById('regionCardsGrid');
+      const spotlight = document.getElementById('regionSpotlightPanel');
+      const resetBtn = document.getElementById('resetRegionBtn');
+
+      if (selectedRegionId !== 'all') {
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('inline-flex');
+      } else {
+        resetBtn.classList.add('hidden');
+        resetBtn.classList.remove('inline-flex');
+      }
+
+      cardsGrid.innerHTML = regionalCorridors.map(reg => {
+        const isActive = reg.id === selectedRegionId;
+        const flagsHtml = reg.states.slice(0, 4).map(st => stateFlagsSVG[st] || '').join('');
+        return `
+          <button onclick="selectRegionCorridor('${reg.id}')" 
+                  class="text-left p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between gap-3 ${
+                    isActive 
+                      ? 'bg-emerald-500/15 border-emerald-400 shadow-lg shadow-emerald-500/10' 
+                      : 'bg-slate-950/75 border-white/10 hover:border-white/25 hover:bg-slate-900'
+                  }">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <div class="flex items-center gap-1.5">${flagsHtml}</div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                isActive ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-slate-300'
+              }">${reg.badge}</span>
+            </div>
+            <div>
+              <h3 class="font-display text-sm sm:text-base font-bold text-white">${reg.name}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${reg.stateSummary}</p>
+            </div>
+            <div class="flex items-baseline justify-between pt-2 border-t border-white/5 w-full">
+              <span class="font-display text-lg font-extrabold text-white">${reg.startups.toLocaleString()} <span class="text-[11px] font-normal text-slate-400">startups</span></span>
+              <span class="text-xs font-bold ${isActive ? 'text-emerald-300' : 'text-sky-400'}">${reg.pct.toFixed(2)}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeReg = regionalCorridors.find(r => r.id === selectedRegionId) || regionalCorridors[0];
+      const allFlagsHtml = activeReg.states.map(st => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-white/10 text-xs font-medium text-slate-200">
+          ${stateFlagsSVG[st] || ''}
+          <span>${st}</span>
+        </span>
+      `).join('');
+
+      const flagshipHtml = activeReg.flagshipExamples.map(ex => `
+        <span class="px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/25 text-amber-200 text-xs font-semibold">
+          ${ex}
+        </span>
+      `).join('');
+
+      const specChipsHtml = activeReg.specializations.length > 0
+        ? activeReg.specializations.map(sp => {
+            const found = techSectors.find(t => t.name === sp);
+            return `
+              <button onclick="openInspector('tech', ${found ? found.rank - 1 : 0})" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <span>${sp}</span>
+                ${found ? `<span class="text-[10px] text-emerald-400">(${found.count})</span>` : ''}
+              </button>
+            `;
+          }).join('')
+        : `<span class="text-xs text-slate-400">Showing all 39 national technology verticals below. Select any regional corridor above to isolate its specialized verticals.</span>`;
+
+      spotlight.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">Active Corridor Spotlight</span>
+              <span class="text-xs text-slate-400">${activeReg.startups.toLocaleString()} Active Startups (${activeReg.pct.toFixed(2)}% of Malaysia)</span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">${activeReg.headline}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${activeReg.summary}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">${allFlagsHtml}</div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3 bg-slate-900/80 p-4 rounded-2xl border border-white/5">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">Ecosystem Anchors & Flagships</div>
+              <div class="flex flex-wrap gap-1.5">${flagshipHtml}</div>
+            </div>
+            <div class="pt-2 border-t border-white/5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-2">
+                Core Vertical Strengths ${activeReg.specializations.length ? `(${activeReg.specializations.length} Verticals Filtered Below)` : '(All 39 Verticals)'}
+              </div>
+              <div class="flex flex-wrap gap-1.5">${specChipsHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // 6. PRIMARY TECHNOLOGY PIE CHART & 39 SECTORS EXPLORER
+    // ==========================================
+    function setTechPieMode(mode) {
+      currentTechPieMode = mode;
+      const btnTop15 = document.getElementById('btnPieTop15');
+      const btnTop10 = document.getElementById('btnPieTop10');
+      const btnAll39 = document.getElementById('btnPieAll39');
+      const titleEl = document.getElementById('techPieTitle');
+      const subEl = document.getElementById('techPieSubtitle');
+      const calloutEl = document.getElementById('techPieCallout');
+
+      [btnTop15, btnTop10, btnAll39].forEach(b => {
+        b.className = 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      });
+
+      if (mode === 'top15') {
+        btnTop15.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition cursor-pointer';
+        titleEl.textContent = 'Top 15 Verticals vs. Remaining 24';
+        subEl.textContent = 'Top 15 account for 75.31% (3,844 startups)';
+        calloutEl.innerHTML = '<span>Click the <strong class="text-amber-300">Remaining 24 Sectors (24.69% / 1,260 startups)</strong> slice or toggle <em>All 39 Sectors Pie</em> to inspect every vertical.</span>';
+      } else if (mode === 'top10') {
+        btnTop10.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition cursor-pointer';
+        titleEl.textContent = 'Top 10 Verticals vs. Rest of Ecosystem';
+        subEl.textContent = 'Top 10 account for 64.91% (3,313 startups)';
+        calloutEl.innerHTML = '<span>Click the <strong class="text-amber-300">Other 29 Sectors (35.09% / 1,791 startups)</strong> slice or toggle <em>All 39 Sectors Pie</em> to expand every niche vertical.</span>';
+      } else {
+        btnAll39.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 transition cursor-pointer';
+        titleEl.textContent = 'Complete 39 Technology Sectors Breakdown';
+        subEl.textContent = 'All 5,104 startups plotted individually by sector share';
+        calloutEl.innerHTML = '<span>Hover any of the <strong class="text-emerald-300">39 slices</strong> for exact startup count & percentage, or click to inspect.</span>';
+      }
+
+      buildTechPieChart(mode);
+    }
+
+    function buildTechPieChart(mode) {
+      const ctx = document.getElementById('techPieChart').getContext('2d');
+      if (techPieChartInstance) techPieChartInstance.destroy();
+
+      let labels = [];
+      let counts = [];
+      let pcts = [];
+      let colors = [];
+
+      if (mode === 'top15') {
+        const top15 = techSectors.slice(0, 15);
+        const others = techSectors.slice(15);
+        const othersCount = others.reduce((acc, t) => acc + t.count, 0);
+        const othersPct = Number(((othersCount / TOTAL_ACTIVE) * 100).toFixed(2));
+
+        labels = [...top15.map(t => `#${t.rank} ${t.name}`), 'Remaining 24 Tech Sectors'];
+        counts = [...top15.map(t => t.count), othersCount];
+        pcts = [...top15.map(t => t.pct), othersPct];
+        colors = [...top15.map(t => t.color), '#334155'];
+      } else if (mode === 'top10') {
+        const top10 = techSectors.slice(0, 10);
+        const others = techSectors.slice(10);
+        const othersCount = others.reduce((acc, t) => acc + t.count, 0);
+        const othersPct = Number(((othersCount / TOTAL_ACTIVE) * 100).toFixed(2));
+
+        labels = [...top10.map(t => `#${t.rank} ${t.name}`), 'Other 29 Tech Sectors'];
+        counts = [...top10.map(t => t.count), othersCount];
+        pcts = [...top10.map(t => t.pct), othersPct];
+        colors = [...top10.map(t => t.color), '#334155'];
+      } else {
+        labels = techSectors.map(t => `#${t.rank} ${t.name}`);
+        counts = techSectors.map(t => t.count);
+        pcts = techSectors.map(t => t.pct);
+        colors = techSectors.map(t => t.color);
+      }
+
+      techPieChartInstance = new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: counts,
+            backgroundColor: colors,
+            borderColor: '#090E1E',
+            borderWidth: mode === 'all39' ? 1 : 2,
+            hoverOffset: 12
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              if ((mode === 'top15' && idx === 15) || (mode === 'top10' && idx === 10)) {
+                setTechPieMode('all39');
+              } else {
+                openInspector('tech', idx);
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.96)',
+              titleColor: '#F8FAFC',
+              bodyColor: '#CBD5E1',
+              borderColor: 'rgba(255,255,255,0.18)',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 12,
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.parsed;
+                  const pct = pcts[ctx.dataIndex];
+                  return ` ${val.toLocaleString()} startups (${pct}% of 5,104)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function clearAllVerticalFilters() {
+      selectedRegionId = 'all';
+      selectedIndustryClusterIdx = null;
+      currentTechCategory = 'all';
+      document.getElementById('techSearchInput').value = '';
+      setTechCategory('all');
+      renderIndustrySection();
+      renderRegionalExplorer();
+    }
+
+    function setTechCategory(cat) {
+      currentTechCategory = cat;
+      document.querySelectorAll('.tech-cat-pill').forEach(btn => {
+        if (btn.dataset.techCat === cat) {
+          btn.className = 'tech-cat-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+        } else {
+          btn.className = 'tech-cat-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer';
+        }
+      });
+      renderTechSectors();
+    }
+
+    function renderTechSectors() {
+      const query = document.getElementById('techSearchInput').value.trim().toLowerCase();
+      const sortMode = document.getElementById('techSortSelect').value;
+      const grid = document.getElementById('techGrid');
+      const summary = document.getElementById('techResultSummary');
+      const filterBanner = document.getElementById('activeVerticalFilterBanner');
+      const filterBannerText = document.getElementById('activeVerticalFilterText');
+
+      const activeRegion = regionalCorridors.find(r => r.id === selectedRegionId);
+      const activeCluster = selectedIndustryClusterIdx !== null ? industryData[selectedIndustryClusterIdx] : null;
+
+      if (activeRegion && activeRegion.id !== 'all') {
+        filterBanner.classList.remove('hidden');
+        filterBannerText.innerHTML = `Filtered by Regional Corridor: <strong>${activeRegion.name}</strong> (${activeRegion.specializations.length} core verticals)`;
+      } else if (activeCluster) {
+        filterBanner.classList.remove('hidden');
+        filterBannerText.innerHTML = `Filtered by Industry Cluster: <strong>${activeCluster.name}</strong> (${activeCluster.sectors.length} verticals)`;
+      } else {
+        filterBanner.classList.add('hidden');
+      }
+
+      let filtered = techSectors.filter(item => {
+        const matchesQuery = item.name.toLowerCase().includes(query);
+        const matchesCat = currentTechCategory === 'all' || item.tags.includes(currentTechCategory);
+        const matchesRegion = !activeRegion || activeRegion.id === 'all' || activeRegion.specializations.includes(item.name);
+        const matchesCluster = !activeCluster || activeCluster.sectors.includes(item.name);
+        return matchesQuery && matchesCat && matchesRegion && matchesCluster;
+      });
+    }
+
+    function setTechCategory(cat) {
+      currentTechCategory = cat;
+      document.querySelectorAll('.tech-cat-pill').forEach(btn => {
+        if (btn.dataset.techCat === cat) {
+          btn.className = 'tech-cat-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition cursor-pointer';
+        } else {
+          btn.className = 'tech-cat-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-white/5 transition cursor-pointer';
+        }
+      });
+      renderTechSectors();
+    }
+
+    function renderTechSectors() {
+      const query = document.getElementById('techSearchInput').value.trim().toLowerCase();
+      const sortMode = document.getElementById('techSortSelect').value;
+      const grid = document.getElementById('techGrid');
+      const summary = document.getElementById('techResultSummary');
+
+      let filtered = techSectors.filter(item => {
+        const matchesQuery = item.name.toLowerCase().includes(query);
+        const matchesCat = currentTechCategory === 'all' || item.tags.includes(currentTechCategory);
+        return matchesQuery && matchesCat;
+      });
+
+      if (sortMode === 'count-desc') {
+        filtered.sort((a, b) => b.count - a.count);
+      } else if (sortMode === 'count-asc') {
+        filtered.sort((a, b) => a.count - b.count);
+      } else if (sortMode === 'alpha-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      const subtotal = filtered.reduce((acc, cur) => acc + cur.count, 0);
+      const subPct = ((subtotal / TOTAL_ACTIVE) * 100).toFixed(2);
+      summary.innerHTML = `Showing <strong class="text-white">${filtered.length}</strong> sectors (<strong class="text-sky-400">${subtotal.toLocaleString()}</strong> startups • ${subPct}%)`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center space-y-2">
+            <p class="text-slate-300 font-semibold">No technology verticals match "${query}"</p>
+            <button onclick="document.getElementById('techSearchInput').value=''; setTechCategory('all');" class="px-4 py-2 rounded-xl bg-sky-500/20 text-sky-300 text-xs font-semibold hover:bg-sky-500/30 transition cursor-pointer">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const maxTechCount = 566; // Marketingtech max
+
+      grid.innerHTML = filtered.map(tech => {
+        const barPct = Math.max((tech.count / maxTechCount) * 100, 2.5);
+        const isTop3 = tech.rank <= 3;
+        const isTop10 = tech.rank <= 10;
+
+        let badgeStyle = 'bg-slate-800 text-slate-400';
+        let barGradient = 'from-sky-400 to-blue-500';
+        if (tech.rank === 1) {
+          badgeStyle = 'bg-amber-400 text-slate-950';
+          barGradient = 'from-amber-400 to-rose-500';
+        } else if (tech.rank === 2) {
+          badgeStyle = 'bg-slate-200 text-slate-950';
+          barGradient = 'from-amber-300 to-orange-400';
+        } else if (tech.rank === 3) {
+          badgeStyle = 'bg-amber-700 text-amber-100';
+          barGradient = 'from-rose-400 to-pink-500';
+        } else if (isTop10) {
+          badgeStyle = 'bg-sky-500/20 text-sky-300 border border-sky-500/30';
+          barGradient = 'from-emerald-400 to-teal-500';
+        }
+
+        return `
+          <div onclick="openInspector('tech', ${tech.rank - 1})" class="p-4 rounded-2xl bg-slate-950/75 hover:bg-slate-900 border ${isTop3 ? 'border-amber-400/25' : 'border-white/5'} hover:border-sky-400/40 transition cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${badgeStyle}">#${tech.rank}</span>
+                <span class="font-display font-bold text-xs text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-md">${tech.pct.toFixed(2)}%</span>
+              </div>
+              <h3 class="text-sm font-bold text-white group-hover:text-sky-300 transition line-clamp-1" title="${tech.name}">${tech.name}</h3>
+            </div>
+
+            <div class="mt-4 space-y-2">
+              <div class="flex items-baseline justify-between">
+                <span class="font-display text-xl font-extrabold text-white">${tech.count.toLocaleString()}</span>
+                <span class="text-[11px] text-slate-400">startups</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r ${barGradient}" style="width: ${barPct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. HEAD-TO-HEAD ECOSYSTEM COMPARATOR
+    // ==========================================
+    function initComparator() {
+      setCompareMode('state');
+    }
+
+    function setCompareMode(mode) {
+      currentCompareMode = mode;
+      const btnTech = document.getElementById('compModeTech');
+      const btnState = document.getElementById('compModeState');
+
+      if (mode === 'tech') {
+        btnTech.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer';
+        btnState.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
+      } else {
+        btnState.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer';
+        btnTech.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer';
+      }
+
+      const selA = document.getElementById('compSelectA');
+      const selB = document.getElementById('compSelectB');
+      const dataset = mode === 'tech' ? techSectors : stateData;
+
+      selA.innerHTML = dataset.map((d, i) => `<option value="${i}">#${i + 1} ${d.name} (${d.count.toLocaleString()})</option>`).join('');
+      selB.innerHTML = dataset.map((d, i) => `<option value="${i}">#${i + 1} ${d.name} (${d.count.toLocaleString()})</option>`).join('');
+
+      // Default interesting matchups
+      selA.value = 0; // Selangor or Marketingtech
+      selB.value = mode === 'state' ? 2 : 11; // Penang (#3) or Artificial Intelligence (#12)
+
+      updateComparison();
+    }
+
+    function updateComparison() {
+      const idxA = parseInt(document.getElementById('compSelectA').value, 10);
+      const idxB = parseInt(document.getElementById('compSelectB').value, 10);
+      const dataset = currentCompareMode === 'tech' ? techSectors : stateData;
+
+      const itemA = dataset[idxA];
+      const itemB = dataset[idxB];
+
+      const flagAEl = document.getElementById('compFlagA');
+      const flagBEl = document.getElementById('compFlagB');
+      if (currentCompareMode === 'state') {
+        flagAEl.innerHTML = stateFlagsSVG[itemA.name] || '';
+        flagBEl.innerHTML = stateFlagsSVG[itemB.name] || '';
+      } else {
+        flagAEl.innerHTML = `<span class="w-3 h-3 rounded-full" style="background:${itemA.color}"></span>`;
+        flagBEl.innerHTML = `<span class="w-3 h-3 rounded-full" style="background:${itemB.color}"></span>`;
+      }
+
+      document.getElementById('compBadgeA').textContent = `Rank #${idxA + 1}`;
+      document.getElementById('compCountA').textContent = itemA.count.toLocaleString();
+      document.getElementById('compPctA').textContent = `${itemA.pct}%`;
+
+      document.getElementById('compBadgeB').textContent = `Rank #${idxB + 1}`;
+      document.getElementById('compCountB').textContent = itemB.count.toLocaleString();
+      document.getElementById('compPctB').textContent = `${itemB.pct}%`;
+
+      const maxVal = Math.max(itemA.count, itemB.count, 1);
+      document.getElementById('compBarA').style.width = `${(itemA.count / maxVal) * 100}%`;
+      document.getElementById('compBarB').style.width = `${(itemB.count / maxVal) * 100}%`;
+
+      const combined = itemA.count + itemB.count;
+      const combinedPct = ((combined / TOTAL_ACTIVE) * 100).toFixed(2);
+      document.getElementById('compCombinedStat').textContent = `Combined: ${combined.toLocaleString()} startups (${combinedPct}%)`;
+
+      const narrative = document.getElementById('compNarrative');
+      if (itemA.name === itemB.name) {
+        narrative.innerHTML = `You selected <strong class="text-white">${itemA.name}</strong> on both sides, accounting for <strong class="text-sky-400">${itemA.count.toLocaleString()} active startups</strong> (${itemA.pct}% of Malaysia's ecosystem).`;
+      } else {
+        const larger = itemA.count >= itemB.count ? itemA : itemB;
+        const smaller = itemA.count >= itemB.count ? itemB : itemA;
+        const ratio = (larger.count / Math.max(smaller.count, 1)).toFixed(1);
+        const diff = (larger.count - smaller.count).toLocaleString();
+        narrative.innerHTML = `<strong class="text-white">${larger.name}</strong> (${larger.count.toLocaleString()}) leads <strong class="text-white">${smaller.name}</strong> (${smaller.count.toLocaleString()}) by <strong class="text-amber-300">+${diff} startups</strong> — roughly <strong class="text-sky-400">${ratio}x</strong> the footprint.`;
+      }
+    }
+
+    // ==========================================
+    // 8. INTERACTIVE DETAIL MODAL INSPECTOR
+    // ==========================================
+    function openInspector(type, index = 0) {
+      const modal = document.getElementById('inspectorModal');
+      const content = document.getElementById('modalContent');
+
+      if (type === 'ecosystem' || type === 'onboarded' || type === 'active' || type === 'growth') {
+        content.innerHTML = `
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i> SUPER 2021–2030 National Roadmap
+          </div>
+          <h3 class="font-display text-2xl font-extrabold text-white">Malaysia Startup Ecosystem Overview</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Spearheaded by the <strong class="text-white">Ministry of Science, Technology and Innovation (MOSTI)</strong> and implemented by <strong class="text-white">Cradle Fund</strong> via the MYStartup single-window portal.
+          </p>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="p-3 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-[11px] text-slate-400">Onboarded</div>
+              <div class="font-display text-xl font-extrabold text-white mt-0.5">5,520</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-950 border border-amber-400/30">
+              <div class="text-[11px] text-amber-300">Active</div>
+              <div class="font-display text-xl font-extrabold text-amber-300 mt-0.5">5,104</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-950 border border-emerald-400/30">
+              <div class="text-[11px] text-emerald-300">YoY Growth</div>
+              <div class="font-display text-xl font-extrabold text-emerald-400 mt-0.5">+4.03%</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/20 text-xs text-slate-300 space-y-1.5">
+            <div class="font-bold text-sky-300">Key Ecosystem Takeaways (As of 15/12/2026):</div>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong>92.46%</strong> of onboarded startups remain verified and active in Malaysia.</li>
+              <li><strong>79.9%</strong> (4,080 startups) operate within the Klang Valley super-cluster.</li>
+              <li><strong>Marketingtech (566)</strong> and <strong>e-Commerce (565)</strong> lead all 39 technology verticals.</li>
+            </ul>
+          </div>
+        `;
+      } else if (type === 'industry') {
+        const item = industryData[index];
+        content.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 h-4 rounded-full" style="background-color: ${item.color}"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Industry Cluster #${index + 1}</span>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold text-white">${item.name}</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">Ecosystem Share</div>
+              <div class="font-display text-3xl font-extrabold text-white mt-1">${item.pct.toFixed(1)}%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">Estimated Startups</div>
+              <div class="font-display text-3xl font-extrabold text-sky-400 mt-1">~${item.estCount.toLocaleString()}</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">${item.desc}</p>
+        `;
+      } else if (type === 'state') {
+        const st = stateData[index];
+        content.innerHTML = `
+          <div class="flex items-center justify-between pr-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">State Rank #${index + 1} • ${st.region}</span>
+            ${st.isKV ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300">Klang Valley Hub</span>' : ''}
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="scale-125 origin-left">${stateFlagsSVG[st.name] || ''}</div>
+            <h3 class="font-display text-2xl font-extrabold text-white pl-1">${st.name}</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">Active Startups</div>
+              <div class="font-display text-3xl font-extrabold text-white mt-1">${st.count.toLocaleString()}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">National Share</div>
+              <div class="font-display text-3xl font-extrabold text-amber-300 mt-1">${st.pct}%</div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">${st.note}</p>
+          <div class="text-xs text-slate-400 pt-1">
+            Accounts for <strong class="text-white">${st.count.toLocaleString()}</strong> out of <strong class="text-white">5,104</strong> active Malaysian startups.
+          </div>
+        `;
+      } else if (type === 'tech') {
+        const tc = techSectors[index];
+        const ratioToTop = ((tc.count / 566) * 100).toFixed(1);
+        content.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-xs font-extrabold">Vertical Rank #${tc.rank} of 39</span>
+          </div>
+          <h3 class="font-display text-2xl font-extrabold text-white">${tc.name}</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">Total Active Startups</div>
+              <div class="font-display text-3xl font-extrabold text-white mt-1">${tc.count.toLocaleString()}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <div class="text-xs text-slate-400">Share of 5,104 Startups</div>
+              <div class="font-display text-3xl font-extrabold text-emerald-400 mt-1">${tc.pct.toFixed(2)}%</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-white/10 space-y-2 text-xs text-slate-300">
+            <div class="flex justify-between">
+              <span>Relative size vs #1 Leader (Marketingtech - 566):</span>
+              <strong class="text-white">${ratioToTop}%</strong>
+            </div>
+            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full" style="width: ${Math.max(ratioToTop, 2)}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeInspector() {
+      const modal = document.getElementById('inspectorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('inspectorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'inspectorModal') closeInspector();
+    });
+  </script>
+</body>
+</html>
